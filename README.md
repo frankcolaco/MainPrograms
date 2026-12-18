@@ -36,6 +36,15 @@ Recent lock examples cover several concurrency mechanisms:
 - Stamped locks: `OptimisticReadStampedLockDemo`, `ReadStampedLockDemo`, and `WriteStampedLockDemo` demonstrate optimistic reads, read locking, and write locking.
 - FIFO locking: `FifoLock`, `FifoLockDemo`, and `FifoLockWithBlockerDemo` demonstrate queue-based lock acquisition order and `LockSupport` parking/blocker behavior.
 
+Recent atomic utility examples cover accumulators and high-contention counters:
+
+- `DoubleAccumAddOpDemo` applies a custom double addition operation with `DoubleAccumulator`.
+- `DoubleAccumMaxValueObservedDemo` uses `DoubleAccumulator` to retain the maximum value observed by multiple threads.
+- `DoubleAdderPerfDemo` compares `DoubleAdder` with `AtomicLong` under concurrent workload.
+- `LongAccumAddOpDemo` demonstrates custom accumulation with `LongAccumulator`.
+- `LongAdderPerfDemo` compares `LongAdder` throughput with `AtomicLong`.
+- The atomic package also contains custom and array-backed examples for `AtomicInteger`, `AtomicLong`, `AtomicByte`, `AtomicDouble`, and atomic booleans.
+
 ## Tech Stack
 
 - Java 21
@@ -199,15 +208,29 @@ MainPrograms/
     │   └── unisexbathroom/
     │       ├── UnisexBathroom.java
     │       └── UnisexBathroomDemo.java
-    ├── java/utils/locks/
-    │   ├── reentrant/
-    │   │   ├── ReadWriteReentrantLockDemo.java
-    │   │   ├── ReadWriteReentrantLockWithRefreshDemo.java
-    │   │   └── ReentrantLockDemo.java
-    │   └── stamped/
-    │       ├── OptimisticReadStampedLockDemo.java
-    │       ├── ReadStampedLockDemo.java
-    │       └── WriteStampedLockDemo.java
+    ├── java/utils/
+    │   ├── CountDownLatchDemo.java
+    │   ├── CyclicBarrierDemo.java
+    │   ├── DoubleAccumMaxValueObservedDemo.java
+    │   ├── ExecutorCompletionServiceDemo.java
+    │   ├── SafeUnSafeCounterDemo.java
+    │   ├── atomic/
+    │   │   ├── DoubleAccumAddOpDemo.java
+    │   │   ├── DoubleAdderPerfDemo.java
+    │   │   ├── LongAccumAddOpDemo.java
+    │   │   ├── LongAdderPerfDemo.java
+    │   │   ├── AtomicByte.java
+    │   │   ├── AtomicDouble.java
+    │   │   └── AtomicIntArrayDemo.java
+    │   └── locks/
+    │       ├── reentrant/
+    │       │   ├── ReadWriteReentrantLockDemo.java
+    │       │   ├── ReadWriteReentrantLockWithRefreshDemo.java
+    │       │   └── ReentrantLockDemo.java
+    │       └── stamped/
+    │           ├── OptimisticReadStampedLockDemo.java
+    │           ├── ReadStampedLockDemo.java
+    │           └── WriteStampedLockDemo.java
     ├── lambdas/
     │   ├── CollectionsMain.java
     │   └── comparator/
@@ -268,6 +291,9 @@ MainPrograms/
 - FIFO lock ordering with `LockSupport` in `com.examples.interview.question.solution.fifolock`
 - Reentrant lock examples in `com.examples.java.utils.locks.reentrant`
 - Stamped lock examples in `com.examples.java.utils.locks.stamped`
+- `DoubleAccumulator` and `LongAccumulator` custom accumulation examples
+- `DoubleAdder` and `LongAdder` performance comparisons against `AtomicLong`
+- Atomic arrays, byte/double values, and high-contention counter demonstrations
 - Singleton initialization examples in `com.examples.interview.question.solution.superman`
 
 ### Functional programming
@@ -339,13 +365,18 @@ mvn clean compile
 
 ## Run a demo
 
-Each example class can generally be run individually if it contains a `main` method. For example:
+Compile the project, then run an example class directly by its fully qualified name:
 
 ```bash
-mvn exec:java -Dexec.mainClass="com.examples.algo.patterns.twopointers.LongestSubstringMain"
+mvn clean compile
+java -cp target/classes com.examples.java.utils.atomic.DoubleAdderPerfDemo
 ```
 
-If `exec-maven-plugin` is not configured, run the class directly from the IDE or compile it and execute the generated class file with `java`.
+For example, to run the double accumulator max-value demo:
+
+```bash
+java -cp target/classes com.examples.java.utils.DoubleAccumMaxValueObservedDemo
+```
 
 ## Notes
 
